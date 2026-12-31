@@ -8,3 +8,7 @@ test('applies a coupon to the order total', () => {
 test('applies the volume discount to a large line', () => {
   assert.equal(orderTotal([{ unitPrice: 100, quantity: 20 }]), 1900);
 });
+test('applies the volume discount from exactly 10 units', () => {
+  assert.equal(orderTotal([{ unitPrice: 100, quantity: 10 }]), 950);
+  assert.equal(orderTotal([{ unitPrice: 100, quantity: 9 }]), 900);
+});

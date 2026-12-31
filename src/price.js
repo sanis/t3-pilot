@@ -3,7 +3,7 @@ const coupons = { SAVE10: 0.1, SAVE25: 0.25 };
 // Prices are whole cents. A volume discount applies from 10 units of one item.
 export function lineTotal({ unitPrice, quantity }) {
   const total = unitPrice * quantity;
-  return quantity > 10 ? Math.round(total * 0.95) : total;
+  return quantity >= 10 ? Math.round(total * 0.95) : total;
 }
 
 export function orderTotal(items, coupon) {
