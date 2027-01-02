@@ -1,5 +1,5 @@
 import { createServer } from 'node:http';
-import { orderTotal } from './price.js';
+import { orderTotal, UnknownCouponError } from './price.js';
 
 export const server = createServer(async (request, response) => {
   const reply = (status, body) => {
@@ -13,7 +13,8 @@ export const server = createServer(async (request, response) => {
   try {
     const { items, coupon } = JSON.parse(text);
     reply(200, { total: orderTotal(items, coupon) });
-  } catch {
+  } catch (error) {
+    if (error instanceof UnknownCouponError) return reply(422, { error: 'Unknown coupon' });
     reply(400, { error: 'Invalid order' });
   }
 });
