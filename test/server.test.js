@@ -9,14 +9,19 @@ let url;
 before(async () => {
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
-  url = `http://127.0.0.1:${server.address().port}/total`;
+  url = `http://127.0.0.1:${server.address().port}`;
 });
 after(() => server.close());
 
 async function post(order) {
-  const response = await fetch(url, { method: 'POST', body: JSON.stringify(order) });
+  const response = await fetch(`${url}/total`, { method: 'POST', body: JSON.stringify(order) });
   return [response.status, await response.json()];
 }
+
+test('reports health and the package version', async () => {
+  const response = await fetch(`${url}/health`);
+  assert.deepEqual([response.status, await response.json()], [200, { ok: true, version: '0.1.0' }]);
+});
 
 for (const coupon of ['NOPE', 'toString']) {
   test(`rejects the unknown coupon ${coupon}`, async () => {

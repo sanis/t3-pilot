@@ -1,4 +1,5 @@
 import { createServer } from 'node:http';
+import pkg from '../package.json' with { type: 'json' };
 import { orderTotal, UnknownCouponError } from './price.js';
 
 export const server = createServer(async (request, response) => {
@@ -6,7 +7,7 @@ export const server = createServer(async (request, response) => {
     response.writeHead(status, { 'content-type': 'application/json' });
     response.end(JSON.stringify(body));
   };
-  if (request.method === 'GET' && request.url === '/health') return reply(200, { ok: true });
+  if (request.method === 'GET' && request.url === '/health') return reply(200, { ok: true, version: pkg.version });
   if (request.method !== 'POST' || request.url !== '/total') return reply(404, { error: 'Not found' });
   let text = '';
   for await (const chunk of request) text += chunk;
